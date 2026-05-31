@@ -1,0 +1,28 @@
+# IFC RAG — pinned for reproducibility (Python 3.11+)
+
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+pymupdf>=1.24.0
+
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+faiss-cpu>=1.8.0
+qdrant-client>=1.9.0
+numpy>=1.26.0
+
+streamlit>=1.32.0
+Pillow>=10.0.0
+
+langfuse>=2.0.0
+
+# Phase 2 — RAGAS + Vertex AI judge
+ragas>=0.2.0
+pandas>=2.0.0
+datasets>=2.18.0
+langchain-google-vertexai>=2.0.0
+
+# Phase 3 — hybrid + rerank
+rank-bm25>=0.2.2
+sentence-transformers>=3.0.0

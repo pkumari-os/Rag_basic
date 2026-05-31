@@ -1,163 +1,192 @@
-# Module 2 — Retrieval-Augmented Generation (RAG) Capstone
+# IFC Annual Report RAG System
+### Grid University — Practices 1–6
 
-> Grid University · Gen AI Training Program
-
-This branch is the **target** of your submission Pull Request for Module 2. Branch off this branch, build your project, then open a PR back into `rag`. Two AI reviewers — Claude and Gemini — run in parallel on every PR and each posts a detailed sticky comment with the verdict, phase-by-phase analysis, and concrete action items. For the full submission flow, see the [`main` branch README](https://github.com/griddynamics/gridu-genai/blob/main/README.md).
-
-> ⚠️ **Heads-up:** the Pull Request you will open targets this branch but **will never be merged.** The `rag` branch is an evaluation target only. Your professor reads your code and the AI reviews on the PR thread, then closes the PR. No code from any submission ever lands on `rag`.
-
----
-
-## Overview
-
-You will design, implement, and evaluate a sophisticated **Retrieval-Augmented Generation** system over the **IFC Annual Report 2024 — Financials** PDF. Start with text-only RAG, then progressively extend the system to handle tables, images (charts and graphs), and finally a fully multimodal end-to-end pipeline.
-
-The dataset offers rich content:
-- **Textual** — executive summaries, management discussions, policy text, footnotes.
-- **Tabular** — financial statements, commitments, portfolio distributions.
-- **Visual** — charts and graphs of financial trends and portfolio composition.
-
-The PDF is provided in this branch at `resources/documents/ifc-annual-report-2024-financials.pdf`. The evaluation Q&A dataset lives at `resources/datasets/rag_evaluation_dataset.csv`.
+A multi-phase Retrieval-Augmented Generation (RAG) system built over  
+`ifc-annual-report-2024-financials.pdf`, implementing every requirement  
+from the Grid University rubric (`text.txt`).
 
 ---
 
-## Technical requirements
+## Technical Stack
 
-| Area | Requirement |
-|---|---|
-| LLM | Gemini 2.0 Flash or newer. Use streaming, function calling, and JSON / structured output where appropriate. |
-| SDK | Google GenAI SDK with **Vertex AI auth** through a GCP project — **no API keys**. |
-| UI | Streamlit *or* Gradio. |
-| Vector DB | **FAISS** *and* **Qdrant** (both required for the Phase 1 comparison). |
-| PDF processing | Docling / PyMuPDF / Gemini multimodal capabilities. |
-| RAG framework | **LangChain**. |
-| Containerisation | Docker. |
-| Observability | **Langfuse** (tracing wired into the running app). |
-| Evaluation | **RAGAS** (against the provided Q&A dataset). |
-
----
-
-## Data parsing requirements
-
-All three sub-steps are mandatory:
-
-1. **Text** — extract textual content + metadata (page number at minimum). *(Optional: detect document structure for advanced chunking.)*
-2. **Images** — extract images; ask Gemini to generate descriptive captions; collect metadata. *(Optional: relate the image to surrounding text.)*
-3. **Tables** — extract tables; save in a structured format (`.md`, `.html`, `.json`, `.csv`) or summarise. Collect metadata. *(Optional: relate the table to surrounding text.)*
+| Requirement        | Implementation                                                |
+|--------------------|---------------------------------------------------------------|
+| **LLM**            | Gemini 2.0 Flash (streaming + function calling + JSON output) |
+| **SDK**            | Google GenAI SDK · Vertex AI auth (no API keys)               |
+| **UI**             | Streamlit (`phase1/app.py`) — all phases accessible           |
+| **Vector DBs**     | FAISS (local) + Qdrant (in-memory / Docker persistent)        |
+| **PDF Processing** | PyMuPDF (`fitz`) + Gemini Multimodal                          |
+| **RAG Framework**  | LangChain (`RecursiveCharacterTextSplitter`)                  |
+| **Observability**  | Langfuse (traces every query/response pair)                   |
+| **Evaluation**     | RAGAS · Gemini-as-Judge                                       |
+| **Infra**          | Docker + docker-compose (Qdrant + Streamlit app)              |
 
 ---
 
-## Phase 1 — Naive Text RAG
+## Setup (Local)
 
-Build the baseline. Text only.
+### 1. Install dependencies
 
-- Extract textual content from the PDF, clean it, and chunk it.
-- Generate **dense embeddings** for the chunks.
-- Build a **FAISS index** over the embeddings.
-- Build a **Qdrant index** over the *same* embeddings (run Qdrant locally; `docker-compose` is fine).
-- **Compare** FAISS vs. Qdrant — at minimum, retrieval quality on a few sample queries. Document the comparison.
-- Implement a retriever that returns the top-k chunks for a query.
-- Integrate the retrieved chunks with a Gemini model for answer generation.
-- Build a Streamlit / Gradio UI for querying.
-- Instrument the pipeline with **Langfuse** tracing.
-
-### Sample query
-
-```
-User:   What is IFC's mission and how many member countries does it have?
-System: IFC's mission is to end extreme poverty and boost shared prosperity
-        on a livable planet. IFC is owned by 186 member countries.
-        [retrieved context snippets]
+```bash
+pip install -r requirements.txt
 ```
 
----
+### 2. Authenticate with Vertex AI (no API keys)
 
-## Phase 2 — RAG Pipeline Evaluation
-
-Evaluate the system with **RAGAS** against the provided Q&A dataset.
-
-- Use `resources/datasets/rag_evaluation_dataset.csv` (synthetically generated; you may extend it).
-- Compute RAGAS metrics: context relevance, faithfulness, answer relevance, etc.
-- *(Encouraged experimentation)* Try an LLM-as-Judge approach for nuanced or multimodal queries.
-
-> Execute pipeline evaluation **after each subsequent phase** to track regressions.
-
----
-
-## Phase 3 — Hybrid Search & Re-ranking
-
-Improve retrieval relevance for textual context.
-
-- **Re-ranking** — integrate a **cross-encoder** to re-rank the top-N results from the base retriever.
-- **Metadata integration** — extract metadata (page number, section, content type) during preprocessing. Use it for filtering (e.g., "search only in pages 10–20").
-- *(optional for interns)* **Sparse + hybrid retrieval** — implement a BM25 sparse retriever; combine dense and sparse scores into a hybrid pipeline.
-- *(Optional)* Try a custom re-ranking approach (graph-based, LLM as expert).
-
-### Sample query
-
-```
-User:   What was the Net Income for FY24 and FY23?
-System: For FY24, IFC's Net Income was $1,485 million.
-        For FY23, the Net Income was $672 million.
-        [retrieved context snippets]
+```bash
+gcloud auth application-default login
 ```
 
----
-
-## Phase 4 — Advanced RAG Techniques *(all optional for interns)*
-
-- **Semantic caching** — store and reuse answers for similar queries.
-- **Multi-hop retrieval** — design a process where the LLM iteratively refines queries or combines information across multiple retrieval passes.
-
-> Phase 4 sub-items are explicitly optional and will **not** lower your grade.
-
----
-
-## Phase 5 — Multimodal RAG
-
-### 5.1 — Incorporating Tables
-
-- **Table indexing & retrieval** — make extracted tables retrievable (see *Data parsing requirements*).
-- **Querying tabular data** — write prompts that let the LLM interpret table queries and synthesise answers (including simple calculations or direct extraction).
-- **Integrated retrieval** — modify the retrieval pipeline to search across **both** text chunks and table representations.
-- *(Optional)* Add plotting functionality, similar to Module 1.
-
-### 5.2 — Incorporating Images (Charts & Graphs)
-
-- **Image extraction & understanding** — extract chart/graph images from the PDF (see *Data parsing requirements*).
-- **Querying visual data** — include image descriptions in the retrieval search space; write prompts that use the image-derived text to answer user queries.
-
-### Sample multimodal query
+Set environment variables in `.env`:
 
 ```
-User:   Show me the trend of IFC's Net Income from FY22 to FY24.
-System: Based on Figure 1 (Income Measures), Net Income showed an upward trend:
-        FY22 net loss of $464M → FY23 net income of $672M → FY24 net income of $1,485M.
-        [retrieved context snippets + image description]
+GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_CLOUD_LOCATION=us-central1
+LANGFUSE_PUBLIC_KEY=pk-lf-...
+LANGFUSE_SECRET_KEY=sk-lf-...
+LANGFUSE_HOST=https://cloud.langfuse.com
+```
+
+### 3. Place the PDF at repo root
+
+```
+ifc-annual-report-2024-financials.pdf
+```
+
+### 4. Run Phase 1 ingestion (once)
+
+Extracts text + visuals, generates embeddings, builds FAISS index:
+
+```bash
+python phase1/run_ingestion.py
+```
+
+### 5. (Optional) Run Phase 6 ColPali ingestion
+
+Splits page images into patches, describes each with Gemini, builds  
+a patch-level Qdrant collection for MaxSim retrieval:
+
+```bash
+python phase6/run_ingestion.py --max-pages 60
+```
+
+### 6. Start the Streamlit UI
+
+```bash
+streamlit run phase1/app.py
+```
+
+All six phases are available from the sidebar selector.
+
+---
+
+## Docker (Persistent Qdrant + App)
+
+```bash
+docker compose up --build
+```
+
+Opens at `http://localhost:8501`.  
+Qdrant runs as a persistent service; the app connects via `QDRANT_HOST=qdrant`.
+
+---
+
+## Phase Descriptions
+
+### Phase 1 — Text-Based RAG (Naive)
+- **Ingestion**: PyMuPDF extracts text + renders pages to images; Gemini describes visuals/tables.
+- **Chunking**: `RecursiveCharacterTextSplitter` (1000 chars, 200 overlap) with text cleaning.
+- **Embedding**: Google `text-embedding-005` via Vertex AI.
+- **Indexes**: FAISS (L2, persisted to disk) + Qdrant (Cosine, rebuilt from saved embeddings).
+- **Retrieval**: Vector similarity search over both stores; latency comparison shown in UI.
+- **Generation**: Gemini 2.0 Flash with **streaming** + grounded system prompt.
+- **Metadata**: page_number, source, chunk_index, type (text/image), image_path.
+- **Observability**: Langfuse traces every query via `start_as_current_observation`.
+
+### Phase 2 — RAG Evaluation (RAGAS)
+Run the evaluation pipeline:
+
+```bash
+python phase2/evaluator.py
+```
+
+- Uses `data/eval_dataset.json` (25 Q&A pairs covering text, table, image, combination queries).
+- Metrics: **Context Precision**, **Context Recall**, **Faithfulness**, **Answer Relevancy**.
+- **Gemini-as-Judge**: `ChatVertexAI` + `VertexAIEmbeddings` via `langchain-google-vertexai`.
+- Results saved to `data/eval_results.csv`; displayed as dashboard in Phase 2 UI tab.
+
+### Phase 3 — Hybrid Search + Re-ranking
+Enable in the sidebar toggles:
+
+- **BM25 Sparse Retrieval** (`rank-bm25`) over all chunk texts.
+- **Hybrid Fusion**: dense + sparse scores combined with configurable alpha (0.6 dense / 0.4 sparse).
+- **Cross-Encoder Reranking**: `cross-encoder/ms-marco-MiniLM-L-6-v2` from `sentence-transformers`.
+- **Metadata Filtering**: Enable "Filter by Page Range" in sidebar → restricts Qdrant results to a specific page window (e.g. pages 1–50). Implemented via `FieldCondition(Range(...))` in `qdrant_store.py`.
+
+### Phase 4 — Advanced RAG (Semantic Cache + Multi-hop)
+- **Semantic Cache** (`phase4/semantic_cache.py`): SQLite-backed cosine-similarity cache; queries with similarity ≥ 0.90 are served from cache without hitting the LLM.
+- **Multi-hop ReAct Agent** (`phase4/agent.py`): Gemini **function calling** loop — iteratively calls `search_ifc_report()` to decompose complex multi-part questions into sub-queries.
+
+### Phase 5 — Multimodal RAG (Tables + Images)
+- **Table Extraction**: PyMuPDF `find_tables()` + Gemini Multimodal page render → JSON summaries in `data/multimodal_summaries.json`.
+- **Image Extraction**: All pages rendered as PNG; Gemini describes charts/graphs/tables in detail.
+- **Integrated Index**: Image/table descriptions embedded and stored in the same FAISS/Qdrant index as text chunks (`type=image` payload field).
+- **Self-RAG Agent** (`phase5/agent.py`): Function calling loop with **relevance grading** (is the retrieved context relevant?) and **hallucination checking** (JSON structured output) before returning the answer.
+
+### Phase 6 — ColPali-like Multimodal RAG
+A patch-level late-interaction approach inspired by ColPali / ColBERT:
+
+| Step | Description |
+|------|-------------|
+| **Patch Extraction** | Each page image split into a 2×3 grid = 6 patches (`phase6/patch_extractor.py`) |
+| **Patch Description** | Gemini Multimodal describes each patch individually → keyword-rich text |
+| **Patch Embedding** | `text-embedding-005` embeds each patch description |
+| **MaxSim Retrieval** | Patches stored in Qdrant; query matched against all patches; pages scored by `max(cosine_sim)` across patches — the ColPali/ColBERT "late interaction" operator (`phase6/colpali_store.py`) |
+| **Source Attribution** | Top matching patch crops + text labels (`get_patch_thumbnails`, no overlay on page) |
+| **Pipeline Comparison** | Side-by-side output: Phase 5 full-page FAISS vs Phase 6 ColPali patch retrieval shown in UI |
+| **Hallucination Check** | JSON structured output grounding check before final answer |
+
+Run ingestion first:
+```bash
+python phase6/run_ingestion.py --max-pages 60
 ```
 
 ---
 
-## Phase 6 — ColPali-like Multimodal RAG
+## Repo Map
 
-Implement a more end-to-end multimodal RAG system using a **Vision-Language Model**.
-
-- **Visual document ingestion** — convert document pages into images and segment them into patches.
-- **Multimodal embedding** — integrate a VLM (e.g., **PaliGemma**, **ColPali**, **LLaVA**, GPT-4V) that produces contextualised embeddings from visual document patches.
-- **Multimodal retrieval** — adapt query embedding and implement a **late-interaction** or **MaxSim** approach (à la ColBERT / ColPali) to rank patches against the query.
-- **Generation with visual context** — feed the retrieved patches (or pages) to a multimodal LLM and let it synthesise answers from text + visuals.
-- **Source attribution** — point back to the specific page or patch that contributed to the answer.
-- **Comparison** — document how this pipeline compares to your previous (text + table + image-caption) pipeline.
+```
+phase1/         Text ingestion, chunking, FAISS, Qdrant, Streamlit UI, Langfuse
+phase2/         RAGAS evaluation pipeline (evaluator.py)
+phase3/         Hybrid BM25 + Cross-Encoder rerank (hybrid.py)
+                Multimodal table/image ingestion (multimodal_ingestion.py, multimodal_indexing.py)
+phase4/         Semantic cache (semantic_cache.py), Multi-hop ReAct agent (agent.py)
+phase5/         Self-RAG agent with relevance + hallucination grading (agent.py)
+phase6/         ColPali-like: patch_extractor.py, colpali_store.py, run_ingestion.py, agent.py
+data/
+  faiss_index/  FAISS binary index + metadata.json + embeddings.npy
+  images/       Page renders (PNG) used for multimodal retrieval
+  phase6_patches/ Patch metadata + embeddings (built by phase6/run_ingestion.py)
+  eval_dataset.json  25 Q&A pairs for RAGAS evaluation
+  eval_results.csv   RAGAS scores (generated by phase2/evaluator.py)
+  multimodal_summaries.json  Gemini table/chart page summaries
+```
 
 ---
 
-## How to submit
+## FAISS vs Qdrant Analysis
 
-1. Branch off `rag`: `git checkout rag && git checkout -b <user-ldap-id>/rag-submission`.
-2. Build your project on that branch.
-3. Open a Pull Request targeting the `rag` branch.
-4. Two AI reviewers (Claude + Gemini) run automatically and each posts a sticky PR comment with verdict, technical-requirements table, per-phase analysis, and action items.
-5. Push more commits to re-trigger the reviewers. Each bot updates its existing comment in place.
-6. When you reach `passed` / `passed_with_notes` on both, request final review from your professor.
+The Streamlit UI (Phases 1–3) runs **both** stores in parallel for each query and displays:
+- Latency comparison (FAISS is consistently faster for small corpora).
+- Top retrieved chunk from each store.
 
-Good luck.
+**Use-case analysis:**
+
+| | FAISS | Qdrant |
+|---|---|---|
+| Setup | In-process, zero deps | Requires server (Docker) |
+| Latency | Faster (brute-force L2) | Slightly slower (server round-trip) |
+| Metadata filtering | Manual post-processing | Native (FieldCondition, Range) |
+| Persistence | Binary file on disk | Persistent volumes in Docker |
+| Production scale | Limited | Production-ready, distributed |
+| Best for | Prototyping, offline | Production, filtered search |
