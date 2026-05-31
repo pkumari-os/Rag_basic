@@ -1,0 +1,191 @@
+[
+  {
+    "question": "What is the official title of the financial report for IFC's 2024 fiscal year?",
+    "ground_truth": "The title of the document is \"IFC 2024 ANNUAL REPORT FINANCIALS\".",
+    "context": "IFC 2024 ANNUAL REPORT FINANCIALS",
+    "page": 1,
+    "type": "text"
+  },
+  {
+    "question": "What was IFC's Net Income for the fiscal year ending June 30, 2024?",
+    "ground_truth": "The Net income for the year ended June 30, 2024, was $1,485 million.",
+    "context": "\"Net income (loss) (Section VIII)\",\"$ 1,485 \"",
+    "page": 4,
+    "type": "table"
+  },
+  {
+    "question": "What was the total value of IFC's assets as of June 30, 2023?",
+    "ground_truth": "Total assets as of June 30, 2023, were $110,547 million.",
+    "context": "\"Total assets\", \"$110,547\" (2023 column)",
+    "page": 4,
+    "type": "table"
+  },
+  {
+    "question": "What is the stated mission of the International Finance Corporation?",
+    "ground_truth": "IFC's mission is to end extreme poverty and boost shared prosperity on a livable planet.",
+    "context": "IFC's mission as one of the WBG entities-is to end extreme poverty and boost shared prosperity on a livable planet.",
+    "page": 5,
+    "type": "text"
+  },
+  {
+    "question": "What was the revised subscription deadline for the General Capital Increase (GCI) following the April 2024 extension?",
+    "ground_truth": "The subscription deadline for the GCI was extended to April 16, 2025.",
+    "context": "In April 2024, the subscription deadline for the GCI was extended to April 16, 2025, resulting in the full alignment of the GCI and SCI subscription and payment deadlines.",
+    "page": 5,
+    "type": "text"
+  },
+  {
+    "question": "What was the Income Available for Designations for IFC in FY24?",
+    "ground_truth": "According to Figure 1, the Income Available for Designations in FY24 was $1,558 million.",
+    "context": "Visual data from Figure 1 showing \"Income Available for Designations\" for FY24 as 1,558.",
+    "page": 6,
+    "type": "image"
+  },
+  {
+    "question": "What were IFC's total disbursements, excluding guarantees, in FY24?",
+    "ground_truth": "Figure 3 illustrates disbursements in US$ billions, showing $19.1 billion in FY24.",
+    "context": "Visual data from Figure 3 showing disbursements for FY20-FY24. Accompanying text states: \"In FY24, IFC ... disbursed $19.1 billion in FY24 ($18.7 billion in FY23) excluding guarantees.\"",
+    "page": 6,
+    "type": "combination"
+  },
+  {
+    "question": "What was the approximate value of IFC's outstanding borrowings as of June 2022?",
+    "ground_truth": "Figure 6 shows borrowings at approximately $50 billion as of June 2022.",
+    "context": "Visual data from Figure 6 showing the line graph for borrowings at approximately $50 billion for June 22.",
+    "page": 7,
+    "type": "image"
+  },
+  {
+    "question": "With which accounting principles do IFC's consolidated financial statements conform?",
+    "ground_truth": "IFC's accounting and reporting policies conform with accounting principles generally accepted in the United States of America (U.S. GAAP).",
+    "context": "The accounting and reporting policies of IFC conform with accounting principles generally accepted in the United States of America (U.S. GAAP).",
+    "page": 8,
+    "type": "text"
+  },
+  {
+    "question": "What was the value attributed to \"PCRF Income\" in the reconciliation to Income Available for Designations for the year ended June 30, 2024?",
+    "ground_truth": "For the year ended June 30, 2024, the PCRF Income was $(30) million.",
+    "context": "\"PCRF Income\", \"(30)\" for 2024, from the reconciliation table.",
+    "page": 8,
+    "type": "table"
+  },
+  {
+    "question": "What were IFC's total \"Charges on borrowings\" for the fiscal year ended June 30, 2023?",
+    "ground_truth": "For the year ended June 30, 2023, the Charges on borrowings were $(2,598) million.",
+    "context": "\"Charges on borrowings\", \"$(2,598)\" for 2023, from the Summary of Financial Results.",
+    "page": 9,
+    "type": "table"
+  },
+  {
+    "question": "How is the Capital Utilization Ratio (CUR) defined within IFC's financial reporting?",
+    "ground_truth": "CUR is defined as Capital Required divided by Capital Available.",
+    "context": "Footnote f: CUR is defined as Capital Required divided by Capital Available.",
+    "page": 9,
+    "type": "text"
+  },
+  {
+    "question": "What is the initial stage of IFC's Investment Project Cycle?",
+    "ground_truth": "The first stage shown in IFC's Investment Project Cycle (Figure 8) is Business Development.",
+    "context": "Visual data from Figure 8 showing \"Business Development\" as the first stage in the cycle.",
+    "page": 10,
+    "type": "image"
+  },
+  {
+    "question": "What financial instruments, beyond direct stock purchases, does IFC utilize in managing its equity investments?",
+    "ground_truth": "IFC uses put and call options, profit participation features, conversion features, warrants, and other types of instruments in managing its equity investments.",
+    "context": "IFC also uses put and call options, profit participation features, conversion features, warrants and other types of instruments in managing its equity investments.",
+    "page": 11,
+    "type": "text"
+  },
+  {
+    "question": "Under what conditions might IFC take on a mandated advisory role to directly design and facilitate an investment transaction?",
+    "ground_truth": "IFC may play a mandated advisory role to directly design a transaction and facilitate a successful investment in the same transaction.",
+    "context": "IFC may play a mandated advisory role to directly design a transaction and facilitate a successful investment in the same transaction.",
+    "page": 11,
+    "type": "text"
+  },
+  {
+    "question": "What is one of the documented components of IFC's Investment Portfolio Management process?",
+    "ground_truth": "Site Visits are one of the components of IFC's Investment Portfolio Management, as shown in Figure 9.",
+    "context": "Visual data from Figure 9 showing \"Site Visits\" as one of the components of Investment Portfolio Management.",
+    "page": 12,
+    "type": "image"
+  },
+  {
+    "question": "How many Long-Term Finance (LTF) projects were supported by IFC's Own Account investments in FY24?",
+    "ground_truth": "IFC's Own Account investments supported 365 LTF projects in FY24.",
+    "context": "Own Account investments supported 365 LTF projects in FY24 (325 in FY23).",
+    "page": 13,
+    "type": "text"
+  },
+  {
+    "question": "What was the variance in value for \"Equity investments\" under Long-Term Finance Own Account Commitments between the fiscal years 2023 and 2024?",
+    "ground_truth": "The variance in Equity investments under Long-Term Finance Own Account Commitments between FY23 and FY24 was $(39) million.",
+    "context": "From the 'Long-Term Finance and Short-Term Finance Commitments' data: \"Equity investments\", \"VARIANCE\", \"(39)\"",
+    "page": 14,
+    "type": "table"
+  },
+  {
+    "question": "What percentage of IFC's Total Disbursed Investment Portfolio did \"Equity investments\" account for in 2023?",
+    "ground_truth": "In 2023, Equity investments represented 20% of the Total Disbursed Investment Portfolio.",
+    "context": "From the 'Disbursed Investment Portfolio' data: \"Equity investments\", \"AS A % OF TOTAL\", \"20%\" for 2023.",
+    "page": 15,
+    "type": "table"
+  },
+  {
+    "question": "What was the total disbursed investment portfolio for the Africa region as of June 30, 2024?",
+    "ground_truth": "The disbursed investment portfolio for Africa as of June 30, 2024, was $12.1 billion.",
+    "context": "Visual data from Figure 10 (Disbursed Investment Portfolio Distribution by Region) shows \"Africa\" at \"12.1\" for FY24. Text refers to this figure for distribution.",
+    "page": 15,
+    "type": "combination"
+  },
+  {
+    "question": "Which industry sector within IFC's portfolio had disbursed investments amounting to $2,332 million in 2024?",
+    "ground_truth": "The \"Transportation and Warehousing\" sector had disbursed investments of $2,332 million in 2024.",
+    "context": "From the 'Disbursed Investment Portfolio Distribution by Industry Sector' data: \"Transportation and Warehousing\", \"$2,332\" for 2024.",
+    "page": 16,
+    "type": "table"
+  },
+  {
+    "question": "What was the carrying value of IFC's total loan portfolio as of the end of June 2024?",
+    "ground_truth": "The carrying value of IFC's loan portfolio as of June 30, 2024, was $36,437 million.",
+    "context": "Visual data from Figure 11 (Carrying Value of Loan Portfolio) showing the final bar \"June 2024\" at \"36,437\".",
+    "page": 17,
+    "type": "image"
+  },
+  {
+    "question": "What was the predominant currency in IFC's disbursed loan portfolio as of June 30, 2024, and what was its value?",
+    "ground_truth": "The U.S. dollar was the largest currency component of the disbursed loan portfolio as of June 30, 2024, at $25.2 billion.",
+    "context": "Visual data from Figure 12 (Currency Composition of Disbursed Loan Portfolio) showing \"U.S. dollar\" as the largest bar with a value of 25.2.",
+    "page": 17,
+    "type": "image"
+  },
+  {
+    "question": "What was the main reason for the change in the carrying value of IFC's equity investment portfolio from June 2023 to June 2024?",
+    "ground_truth": "The increase in the carrying value of IFC's equity investment portfolio as of June 30, 2024, was mainly due to net purchases (purchases net of sales).",
+    "context": "The increase was mainly due to net purchases (purchases net of sales).",
+    "page": 18,
+    "type": "text"
+  },
+  {
+    "question": "How many global investors had pledged funds to the Managed Co-Lending Portfolio Program (MCPP) by June 30, 2024, and what was their total pledged amount?",
+    "ground_truth": "As of June 30, 2024, seventeen global investors had pledged $16.2 billion to the MCPP.",
+    "context": "As of June 30, 2024, seventeen global investors have pledged $16.2 billion to the MCPP, a $3.5 billion increase from the $12.7 billion as of June 30, 2023...",
+    "page": 19,
+    "type": "text"
+  },
+  {
+    "question": "What is IFC's reported ownership interest in the \"IFC Financial Institutions Growth Fund, LP\"?",
+    "ground_truth": "IFC's ownership interest in the \"IFC Financial Institutions Growth Fund, LP\" was 30%.",
+    "context": "From a table on IFC-Managed Funds: \"IFC Financial Institutions Growth Fund, LP\", \"30%\"",
+    "page": 19,
+    "type": "table"
+  },
+  {
+    "question": "What amount of funds did IFC contribute since inception to the \"IFC Global Infrastructure Fund, LP\"?",
+    "ground_truth": "The total funds raised since inception from IFC for the \"IFC Global Infrastructure Fund, LP\" were $200 million.",
+    "context": "From the 'AMC Funds' data: \"IFC Global Infrastructure Fund, LP\", \"FROM IFC\", \"$200\"",
+    "page": 20,
+    "type": "table"
+  }
+]
